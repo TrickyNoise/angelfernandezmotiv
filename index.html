@@ -42,16 +42,46 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
 body{color:var(--tinta);font-family:Archivo,system-ui,sans-serif;line-height:1.62;font-size:17px;-webkit-font-smoothing:antialiased;background:var(--noche)}
 
-/* ============ FONDO CON TEXTURA (fijo) ============ */
-.fondo{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(1200px 700px at 78% -10%, rgba(86,184,232,.20) 0%, transparent 62%),
-    radial-gradient(900px 620px at 6% 34%, rgba(43,147,203,.16) 0%, transparent 60%),
-    radial-gradient(1100px 800px at 60% 108%, rgba(86,184,232,.14) 0%, transparent 60%),
-    linear-gradient(180deg,#0c202e 0%,#0b1c28 48%,#08161f 100%);
+/* ============ FONDO: AURORA + PARALLAX + GRANO (fijo) ============ */
+.fondo{position:fixed;inset:-6% -4%;z-index:0;pointer-events:none;overflow:hidden;
+  background:linear-gradient(180deg,#0c202e 0%,#0b1c28 48%,#08161f 100%);
 }
-.fondo::before{content:"";position:absolute;inset:0;background-image:var(--grano);background-size:200px 200px;opacity:.16;mix-blend-mode:overlay}
-.fondo::after{content:"";position:absolute;inset:0;background-image:var(--malla);background-size:80px 80px;opacity:.35}
+.fondo i{position:absolute;display:block;border-radius:50%;will-change:transform;pointer-events:none}
+.fondo .a1{width:78vw;height:78vw;left:34%;top:-32%;
+  background:radial-gradient(closest-side,rgba(86,184,232,.48),rgba(86,184,232,.15) 55%,transparent 76%);
+  animation:flota1 46s ease-in-out infinite alternate}
+.fondo .a2{width:64vw;height:64vw;left:-24%;top:12%;
+  background:radial-gradient(closest-side,rgba(43,147,203,.40),rgba(43,147,203,.12) 55%,transparent 78%);
+  animation:flota2 58s ease-in-out infinite alternate}
+.fondo .a3{width:70vw;height:58vw;left:24%;top:62%;
+  background:radial-gradient(closest-side,rgba(86,184,232,.36),transparent 74%);
+  animation:flota3 42s ease-in-out infinite alternate}
+@keyframes flota1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-10vw,8vh,0) scale(1.16)}}
+@keyframes flota2{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(10vw,-7vh,0) scale(1.12)}}
+@keyframes flota3{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-8vw,-8vh,0) scale(1.18)}}
+@media(max-width:720px){
+  .fondo .a1{width:150vw;height:150vw;left:-26%;top:-34%}
+  .fondo .a2{width:130vw;height:130vw;left:-44%;top:18%}
+  .fondo .a3{width:150vw;height:120vw;left:-6%;top:64%}
+}
+.fondo::before{content:"";position:absolute;inset:-30%;background-image:var(--grano);background-size:200px 200px;opacity:.2;mix-blend-mode:overlay;animation:granoFondo .9s steps(5) infinite}
+@keyframes granoFondo{0%{transform:translate(0,0)}20%{transform:translate(-2%,1.5%)}40%{transform:translate(1.5%,-2%)}60%{transform:translate(-1.5%,-1.5%)}80%{transform:translate(2%,1%)}100%{transform:translate(0,0)}}
+.fondo::after{content:"";position:absolute;inset:-10% 0;background-image:var(--malla);background-size:80px 80px;opacity:.46;background-position:0 var(--malla-y,0px)}
+/* luz que sigue al cursor / dedo */
+.luz{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s ease;will-change:transform;
+  background:radial-gradient(circle,rgba(86,184,232,.22) 0%,rgba(86,184,232,.09) 42%,transparent 70%)}
+.luz.on{opacity:1}
+/* barra de progreso de lectura */
+.progreso{position:fixed;left:0;top:0;height:3px;width:0;z-index:90;pointer-events:none;
+  background:linear-gradient(90deg,#2b93cb,#56b8e8 60%,#9be0ff);box-shadow:0 0 14px rgba(86,184,232,.7)}
+/* onda al tocar */
+.btn{overflow:hidden}
+.onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.32);transform:scale(0);pointer-events:none;animation:onda .65s ease-out forwards}
+@keyframes onda{to{transform:scale(2.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .fondo .a1,.fondo .a2,.fondo .a3,.fondo::before{animation:none}
+  .luz{display:none}
+}
 .pagina{position:relative;z-index:1}
 
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
@@ -346,7 +376,9 @@ html.js .rv.in{opacity:1;transform:none}
 </head>
 <body>
 <script>document.documentElement.classList.add("js")</script>
-<div class="fondo" aria-hidden="true"></div>
+<div class="fondo" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="luz" id="luz" aria-hidden="true"></div>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
 <div class="pagina">
 
 <nav class="nav">
@@ -693,6 +725,62 @@ document.querySelectorAll("[data-link]").forEach(a => {
   function ver() { f.classList.toggle("on", window.pageYOffset > 420); }
   window.addEventListener("scroll", ver, { passive: true });
   ver();
+})();
+
+/* ---- Fondo: parallax de la grilla + luz que sigue al cursor/dedo ---- */
+(function () {
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var malla = false, luz = document.getElementById("luz"), prog = document.getElementById("progreso");
+  var lx = window.innerWidth / 2, ly = window.innerHeight * 0.35;
+  var cx = lx, cy = ly, rafLuz = null;
+
+  function pintarScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.style.setProperty("--malla-y", (-y * 0.32).toFixed(1) + "px");
+    if (prog) {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + "%";
+    }
+    malla = false;
+  }
+  window.addEventListener("scroll", pintarScroll, { passive: true });
+  pintarScroll();
+
+  if (!reducido && luz) {
+    function mover() {
+      cx += (lx - cx) * 0.18; cy += (ly - cy) * 0.18;
+      luz.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(lx - cx) > 0.5 || Math.abs(ly - cy) > 0.5) rafLuz = requestAnimationFrame(mover);
+      else rafLuz = null;
+    }
+    function apuntar(e) {
+      lx = e.clientX; ly = e.clientY;
+      luz.classList.add("on");
+      luz.style.transform = "translate3d(" + lx + "px," + ly + "px,0)";
+      if (!rafLuz) rafLuz = requestAnimationFrame(mover);
+    }
+    window.addEventListener("pointermove", apuntar, { passive: true });
+    window.addEventListener("pointerdown", apuntar, { passive: true });
+    window.addEventListener("pointerleave", function () { luz.classList.remove("on"); });
+    window.addEventListener("touchend", function () { setTimeout(function () { luz.classList.remove("on"); }, 450); }, { passive: true });
+  }
+})();
+
+/* ---- Onda al tocar los botones ---- */
+(function () {
+  document.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest ? e.target.closest(".btn") : null;
+    if (!b) return;
+    var r = b.getBoundingClientRect();
+    var d = Math.max(r.width, r.height) * 0.9;
+    var s = document.createElement("span");
+    s.className = "onda";
+    s.style.width = s.style.height = d + "px";
+    s.style.left = (e.clientX - r.left - d / 2) + "px";
+    s.style.top = (e.clientY - r.top - d / 2) + "px";
+    b.appendChild(s);
+    setTimeout(function () { s.remove(); }, 700);
+  }, { passive: true });
 })();
 
 </script>
