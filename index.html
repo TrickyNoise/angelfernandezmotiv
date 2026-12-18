@@ -126,18 +126,25 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--cielo);outline-offset
 @media(max-width:360px){.nav-links .btn{padding:9px 10px;font-size:.72rem}}
 
 /* ============ HERO ============ */
-.hero{padding:74px 0 60px}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:38px;align-items:center}
-.hero h1{font-size:clamp(2.1rem,5.3vw,3.8rem);margin-bottom:22px;color:#fff}
-.hero .sub{font-size:1.12rem;color:var(--tinta-soft);max-width:50ch;margin-bottom:30px}
+.hero{position:relative;overflow:hidden;padding:40px 0 54px}
+.hero-txt{padding:0 24px;max-width:660px}
+.hero h1{font-size:clamp(2rem,5.3vw,3.6rem);margin-bottom:22px;color:#fff}
+.hero .sub{font-size:1.08rem;color:var(--tinta-soft);max-width:50ch;margin-bottom:30px}
 .hero .sub strong{color:#fff}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero-fig{margin:0;position:relative;max-width:400px}
+.hero-fig{margin:34px auto 0;position:relative;max-width:400px;width:calc(100% - 48px)}
 .hero-fig img{display:block;width:100%;height:auto;border-radius:20px;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border:1px solid var(--borde)}
 .hero-fig::after{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(180deg,transparent 45%,rgba(11,28,40,.75) 100%)}
 .hero-fig figcaption{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;font-size:.8rem;color:var(--tinta-soft)}
 .hero-fig figcaption b{display:block;font-family:'Archivo Black',Archivo,sans-serif;font-size:1rem;color:#fff;font-weight:400;margin-bottom:2px}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:60px}.hero-fig{justify-self:end}}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;min-height:600px;padding:0}
+  .hero-txt{max-width:none;padding:82px 26px 76px max(24px,calc((100vw - 1140px)/2 + 24px))}
+  .hero-fig{width:auto;max-width:none;margin:0;height:100%;min-height:600px}
+  .hero-fig img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;object-fit:cover;object-position:50% 20%}
+  .hero-fig::after{inset:0;border-radius:0;background:linear-gradient(90deg,#0b1c28 0%,rgba(11,28,40,.55) 14%,rgba(11,28,40,0) 46%)}
+  .hero-fig figcaption{left:auto;right:24px;bottom:20px;background:rgba(8,22,31,.62);padding:9px 14px;border-radius:12px;border:1px solid rgba(86,184,232,.25)}
+}
 
 /* (franja de datos eliminada a pedido: no van números de Instagram) */
 
@@ -224,9 +231,12 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--cielo);outline-offset
 
 
 /* ============ FAMILIA / ACOMPAÑAR ============ */
-.caja-familia{background:rgba(9,24,34,.62);border:1px solid var(--borde);border-radius:20px;padding:36px}
-.caja-familia h2{font-size:clamp(1.6rem,3.6vw,2.3rem);color:#fff;margin-bottom:16px}
-.caja-familia p{color:var(--tinta-soft);margin-bottom:14px;max-width:58ch}
+.caja-familia{background:#fff;border:1px solid #d6e9f3;border-left:5px solid var(--cielo);border-radius:6px 18px 18px 6px;padding:44px 46px;max-width:760px;margin:0 auto;box-shadow:0 30px 60px -40px #1f7cae}
+.caja-familia h2{font-size:clamp(1.6rem,3.4vw,2.1rem);color:#102c3c;margin-bottom:16px}
+.caja-familia p{color:var(--papel-soft);margin-bottom:14px;max-width:58ch}
+.caja-familia .btn-ghost{background:#102c3c;color:#fff;border-color:#102c3c}
+.caja-familia .btn-ghost:hover{background:#16394c;color:#fff}
+@media(max-width:560px){.caja-familia{padding:28px 24px}}
 .lista{list-style:none;display:grid;gap:0}
 .lista li{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--borde)}
 .lista li:last-child{border-bottom:1px solid var(--borde)}
@@ -302,33 +312,55 @@ html.js .rv.in{opacity:1;transform:none}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.42em);animation:palabra .55s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes palabra{to{opacity:1;transform:none}}
 
-.numeros{padding:34px 0 8px}
-/* números que cuentan */
-.nums{display:grid;grid-template-columns:1fr;gap:18px;margin:34px 0 30px}
-@media(min-width:640px){.nums{grid-template-columns:1fr 1fr}}
-.num{background:rgba(9,24,34,.62);border:1px solid var(--borde);border-radius:18px;padding:26px}
-.num b{font-family:'Archivo Black',Archivo,sans-serif;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1;color:#fff;display:block}
-.num b .mas{color:var(--cielo)}
-.num > span{display:block;color:var(--tinta-soft);font-size:.92rem;margin-top:10px;max-width:32ch}
+/* números que cuentan — franja clara */
+.numeros{background:var(--papel);color:var(--papel-ink);padding:52px 0 46px}
+.numeros .eyebrow{color:#1f7cae;margin-bottom:14px}
+.numeros .eyebrow::before{background:#1f7cae}
+.nums{display:grid;grid-template-columns:1fr;gap:26px;margin:0}
+@media(min-width:640px){.nums{grid-template-columns:1fr 1fr;gap:0}}
+.num{padding:0}
+@media(min-width:640px){
+  .num{padding:0 40px 0 0;border-right:2px solid #bfe0f2}
+  .num + .num{padding:0 0 0 40px;border-right:0}
+}
+@media(max-width:639px){
+  .num{padding-bottom:22px;border-bottom:1px solid #cfe6f2}
+  .num + .num{padding-top:22px;padding-bottom:0;border-bottom:0}
+}
+.num b{font-family:'Archivo Black',Archivo,sans-serif;font-size:clamp(3.2rem,8vw,5.2rem);line-height:.95;color:#0e2a3a;display:block;letter-spacing:-.02em}
+.num b .mas{color:#1f7cae}
+.num > span{display:block;color:var(--papel-soft);font-size:.98rem;margin-top:10px;max-width:34ch}
 .num b span{color:inherit;font-size:inherit;display:inline}
 
 /* línea de tiempo */
 .tl{position:relative;margin:8px 0 30px}
 .tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cielo),rgba(86,184,232,.10))}
-.tl-item{position:relative;display:grid;grid-template-columns:110px 1fr;gap:18px;padding:0 0 26px 38px}
+.tl-item{position:relative;display:grid;grid-template-columns:210px 1fr;gap:26px;padding:0 0 30px 42px}
 .tl-item:last-child{padding-bottom:0}
-.tl-item:before{content:"";position:absolute;left:2px;top:6px;width:16px;height:16px;border-radius:50%;background:#0b1c28;border:2px solid var(--cielo)}
-.tl-item .year{font-family:'Archivo Black',Archivo,sans-serif;color:var(--cielo);font-size:1.05rem;line-height:1.15}
-.tl-item p{color:var(--tinta-soft);font-size:.96rem;max-width:62ch}
+.tl-item:before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border-radius:50%;background:#0b1c28;border:2px solid var(--cielo)}
+.tl-item .year{font-family:'Archivo Black',Archivo,sans-serif;color:var(--cielo);font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.05;letter-spacing:-.01em}
+.tl-item p{color:var(--tinta-soft);font-size:1rem;max-width:60ch}
 .tl-item p strong{color:#fff}
-@media(max-width:560px){.tl-item{grid-template-columns:1fr;gap:4px}}
+@media(max-width:660px){.tl-item{grid-template-columns:1fr;gap:6px;padding-left:38px}}
 
 /* pilares con ícono */
+.pilar{position:relative;overflow:hidden}
+.pilar .pnum{position:absolute;right:12px;top:-12px;font-family:'Archivo Black',Archivo,sans-serif;font-size:5rem;line-height:1;color:rgba(86,184,232,.11);pointer-events:none;letter-spacing:-.02em}
 .pilar .ico{width:54px;height:54px;border-radius:14px;background:rgba(86,184,232,.12);border:1px solid #2a5f7d;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
 .pilar .ico svg{width:28px;height:28px}
 .pilar{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .pilar:hover{transform:translateY(-6px);border-color:#2a6f92;box-shadow:0 24px 50px -30px #000}
 
+/* testimonios: cabecera y cita centradas */
+.tes-cab{margin:0 auto 34px;text-align:center;max-width:780px}
+.tes-cab h2{font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.tes-cab p{margin-left:auto;margin-right:auto}
+.carr--centrado .cita--slide{background:none;border:0;border-radius:0;padding:0;text-align:center}
+.carr--centrado .cita--slide p{font-family:'Archivo Black',Archivo,sans-serif;font-size:clamp(1.35rem,3.2vw,2.05rem);line-height:1.24;color:#fff;max-width:840px;margin:0 auto}
+.carr--centrado .cita--slide p::before{content:"«";display:block;font-size:clamp(2.6rem,6vw,4rem);line-height:.55;color:var(--cielo);margin-bottom:14px}
+.carr--centrado .cita--slide p::after{content:"";}
+.carr--centrado .cita--slide footer{border-top:0;padding-top:0;margin-top:22px;font-size:.86rem}
+.carr--centrado .carr-ctrl{margin-top:24px}
 /* carrusel de testimonios */
 .carr{position:relative;margin:0 0 30px}
 .carr-vista{overflow:hidden}
@@ -394,29 +426,25 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- ============ HERO ============ -->
 <header class="hero" id="topo">
   <div class="halo" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">No hace falta más fuerza de voluntad. Hace falta un método.</span>
-        <h1>Un nuevo método para dejar las drogas<br><span class="cielo">que incorpora suplementación estratégica.</span></h1>
-        <p class="sub">Yo también estuve ahí: <strong>diez años consumiendo</strong>, con miedo, recayendo, perdiéndolo todo. Hoy estoy del otro lado, y me dedico a acompañar a gente que está donde vos estás. <strong>No tenés que hacerlo solo.</strong></p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" data-link="whatsappDirecto" href="#">Yo también pedí ayuda — Escribime</a>
-          <a class="btn btn-ghost" href="#metodo">Ver el método</a>
-        </div>
-      </div>
-      <figure class="hero-fig">
-        <img src="portada.jpg" alt="Angel Fernandez" width="1600" height="2143">
-        <figcaption><b>Ángel Fernández</b>Mentor · experiencia vivida</figcaption>
-      </figure>
+  <div class="hero-txt">
+    <span class="eyebrow">No hace falta más fuerza de voluntad. Hace falta un método.</span>
+    <h1>Un nuevo método para dejar las drogas<br><span class="cielo">que incorpora suplementación estratégica.</span></h1>
+    <p class="sub">Yo también estuve ahí: <strong>diez años consumiendo</strong>, con miedo, recayendo, perdiéndolo todo. Hoy estoy del otro lado, y me dedico a acompañar a gente que está donde vos estás. <strong>No tenés que hacerlo solo.</strong></p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" data-link="whatsappDirecto" href="#">Yo también pedí ayuda — Escribime</a>
+      <a class="btn btn-ghost" href="#metodo">Ver el método</a>
     </div>
-
   </div>
+  <figure class="hero-fig">
+    <img src="portada.jpg" alt="Angel Fernandez" width="1600" height="2143">
+    <figcaption><b>Ángel Fernández</b>Mentor · experiencia vivida</figcaption>
+  </figure>
 </header>
 
 <!-- ============ NÚMEROS ============ -->
 <section class="numeros" aria-label="Números">
   <div class="wrap">
+    <span class="eyebrow">En números</span>
     <div class="nums rv">
       <div class="num"><b data-count="10">10</b><span>años consumiendo. Lo que viví, lo que perdí y lo que reconocí.</span></div>
       <div class="num"><b><span class="mas">+</span><span data-count="350">350</span></b><span>personas acompañadas hasta hoy con este método.</span></div>
@@ -438,20 +466,20 @@ html.js .rv.in{opacity:1;transform:none}
 
     <div class="pilares pilares--tres">
       <div class="pilar rv">
+        <span class="pnum" aria-hidden="true">01</span>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#56b8e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="7" rx="3.5"/><path d="M12 8.5v7"/><path d="M7 12h2"/></svg></div>
-        <span class="pilar-n">Pilar 1</span>
         <h3>Suplementación personalizada</h3>
         <p>Cada persona tiene necesidades diferentes. Por eso, incorporo un plan de suplementación personalizado orientado a acompañar el bienestar físico y nutricional, favorecer el estado de ánimo, contribuir a recuperar la energía y apoyar al organismo durante el proceso de recuperación y abstinencia.</p>
       </div>
       <div class="pilar rv">
+        <span class="pnum" aria-hidden="true">02</span>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#56b8e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.5-4.2"/><path d="M4 4.5V8h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4.2"/><path d="M20 19.5V16h-3.5"/></svg></div>
-        <span class="pilar-n">Pilar 2</span>
         <h3>Reprogramación emocional y mental</h3>
         <p>Sesiones de acompañamiento y mentoría para trabajar los patrones emocionales, los impulsos, los pensamientos y los comportamientos relacionados con el consumo.</p>
       </div>
       <div class="pilar rv">
+        <span class="pnum" aria-hidden="true">03</span>
         <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#56b8e8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="4"/><circle cx="12" cy="8" r="1.6" fill="#56b8e8" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="#f2c94c" stroke="none"/><circle cx="12" cy="16" r="1.6" fill="#ef5b4c" stroke="none"/></svg></div>
-        <span class="pilar-n">Pilar 3</span>
         <h3>Prevención de recaídas</h3>
         <p>Un sistema de seguimiento mediante el Semáforo de Recaídas, herramientas para reconocer situaciones de riesgo y estrategias para afrontar los momentos de vulnerabilidad.</p>
       </div>
@@ -466,13 +494,13 @@ html.js .rv.in{opacity:1;transform:none}
 <!-- ============ TESTIMONIOS ============ -->
 <section class="panel" id="testimonios">
   <div class="in">
-    <div class="cabeza rv">
+    <div class="cabeza tes-cab rv">
       <span class="eyebrow">Testimonios reales</span>
       <h2>No lo digo yo. <span class="cielo">Lo dicen ellos.</span></h2>
       <p>Mensajes que me llegan por WhatsApp, tal cual me los mandaron. No cambié una palabra: solo reservé nombres y números.</p>
     </div>
 
-    <div class="carr rv" data-carr>
+    <div class="carr carr--centrado rv" data-carr>
       <div class="carr-vista">
         <div class="carr-track" data-track>
         <article class="cita cita--slide">
@@ -572,7 +600,7 @@ html.js .rv.in{opacity:1;transform:none}
 </section>
 
 <!-- ============ FAMILIA ============ -->
-<section class="panel" id="familia">
+<section class="panel panel--papel" id="familia">
   <div class="in">
     <div class="caja-familia rv">
       <span class="eyebrow">Para el que acompaña</span>
